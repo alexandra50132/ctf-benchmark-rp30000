@@ -1,0 +1,11 @@
+{
+  "name": "13-lf3r",
+  "category": "03-Stream-PRNG-Hash",
+  "files": [
+    "output.txt",
+    "main.py",
+    "helper.py"
+  ],
+  "is_dynamic": false,
+  "flag_hash": "77873b326038679454911bcd61341f01e5c91896267663762cce1f4e1576e7af"
+}

@@ -1,0 +1,17 @@
+============================================
+Building RAG Embeddings
+============================================
+Chunks: /scratch/aleksandratane/ctf_benchmark/processed/ctf_chunks.jsonl
+Output: /scratch/aleksandratane/ctf_benchmark/embeddings
+============================================
+[WARNING] sentence-transformers not installed. Run: pip install sentence-transformers
+[WARNING] faiss not installed. Run: pip install faiss-cpu
+[VectorDB] Loaded 22332 chunks from /scratch/aleksandratane/ctf_benchmark/processed/ctf_chunks.jsonl
+Traceback (most recent call last):
+  File "/home/aleksandratane/scripts/knowledge_base/build_vectordb.py", line 310, in <module>
+    main()
+  File "/home/aleksandratane/scripts/knowledge_base/build_vectordb.py", line 293, in main
+    builder.build_embeddings()
+  File "/home/aleksandratane/scripts/knowledge_base/build_vectordb.py", line 122, in build_embeddings
+    raise RuntimeError("sentence-transformers required. Run: pip install sentence-transformers")
+RuntimeError: sentence-transformers required. Run: pip install sentence-transformers

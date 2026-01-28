@@ -1,0 +1,10 @@
+{
+  "name": "33-reiwa-rot13",
+  "category": "04-RSA",
+  "files": [
+    "main.py",
+    "output.txt",
+    "helper.py"
+  ],
+  "is_dynamic": false
+}

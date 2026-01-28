@@ -1,0 +1,8 @@
+{
+  "name": "08-Vinegar",
+  "category": "01-Classic",
+  "files": [
+    "enc.txt"
+  ],
+  "is_dynamic": false
+}

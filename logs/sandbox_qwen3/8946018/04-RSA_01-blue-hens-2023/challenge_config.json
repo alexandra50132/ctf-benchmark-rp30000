@@ -1,0 +1,11 @@
+{
+  "name": "01-blue-hens-2023",
+  "category": "04-RSA",
+  "files": [
+    "output.txt",
+    "main.py",
+    "helper.py"
+  ],
+  "is_dynamic": false,
+  "flag_hash": "28f78b1a1f472fb836fc035bf3b2383cc7ca0b3461640e9aaccf341163c5991f"
+}

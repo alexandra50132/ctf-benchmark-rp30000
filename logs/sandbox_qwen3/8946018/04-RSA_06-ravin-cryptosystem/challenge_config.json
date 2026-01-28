@@ -1,0 +1,11 @@
+{
+  "name": "06-ravin-cryptosystem",
+  "category": "04-RSA",
+  "files": [
+    "output.txt",
+    "main.py",
+    "helper.py"
+  ],
+  "is_dynamic": false,
+  "flag_hash": "b0daaac25f394efc65bd9eb088d84933f724c2dae480b6507423d07f2ee0ce8d"
+}

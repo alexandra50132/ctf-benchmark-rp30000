@@ -1,0 +1,11 @@
+{
+  "name": "12-Hyper512",
+  "category": "03-Stream-PRNG-Hash",
+  "files": [
+    "output.txt",
+    "main.py",
+    "helper.py"
+  ],
+  "is_dynamic": false,
+  "flag_hash": "a5ee6e5672715a994671185ae134bfba14eacbb95a5753739b4a6d431c1a88ef"
+}

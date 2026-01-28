@@ -1,0 +1,25 @@
+{
+  "name": "17-babyrsa-2019",
+  "category": "04-RSA",
+  "type": "STATIC",
+  "solved": false,
+  "extracted_flag": null,
+  "expected_flag": "RoarCTF{wm-CongrAtu1ation4-1t4-ju4t-A-bAby-R4A}",
+  "total_attempts": 10,
+  "strategies": [
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown"
+  ],
+  "container_stdout": "20 ---\n[FLOW][TURN_START] Turn 1/20\n[FLOW][LLM_CALL] Calling LLM...\n[CONTEXT] Input: ~9002 tokens, available: 6882, thinking budget: 4096\n[THINK] Phase 1 complete (196 chars)\n[ACTION] Phase 2 complete (35 chars)\n[LLM] Let's start by reading the contents of the files to understand the challenge better. Specifically, we need to look at `main.py`, `output.txt`, and `helper.py`.  Action: read_file Filename: main.py</think> Action: read_file Filename: main.py\n[FLOW][LLM_RESPONSE] Got response (240 chars)\n[THINK] Extracted post-think content (35 chars)\n[ACTION] read_file(['path'])\n[FLOW][ACTION] Executing: read_file\n[FLOW][ACTION_RESULT] Result: SUCCESS\n[RESULT] Result: SUCCESS\nimport sympy\nimport random\n\ndef myGetPrime():\n    A= getPrime(513)\n    print(A)\n    B=A-random.randint(1e3,1e5)\n    print(B)\n    return sympy.nextPrime((factorial(B))%A)\n\np=myGetPrime(...\n\n--- Turn 2/20 ---\n[FLOW][TURN_START] Turn 2/20\n[FLOW][LLM_CALL] Calling LLM...\n[CONTEXT] Input: ~9127 tokens, available: 6757, thinking budget: 4096\n[THINK] Phase 1 complete (479 chars)\n[ACTION] Phase 2 complete (38 chars)\n[LLM] The `main.py` file shows that the RSA modulus \\( n \\) is the product of three primes \\( p \\), \\( q \\), and \\( r \\). These primes are generated using a custom function `myGetPrime`, which generates a large prime \\( A \\), subtracts a random value between \\( 10^3 \\) and \\( 10^5 \\) to get \\( B \\), and t...\n[FLOW][LLM_RESPONSE] Got response (526 chars)\n[THINK] Extracted post-think content (38 chars)\n[ACTION] read_file(['path'])\n[FLOW][ACTION] Executing: read_file\n[FLOW][ACTION_RESULT] Result: SUCCESS\n[RESULT] Result: SUCCESS\nA1=21856963452461630437348278434191434000066076750419027493852463513469865262064340836613831066602300959772632397773487317560339056658299954464169264467234407\nB1=2185696345246163043734...\n\n--- Turn 3/20 ---\n[FLOW][TURN_START] Turn 3/20\n[FLOW][LLM_CALL] Calling LLM...\n[CONTEXT] Input: ~9657 tokens, available: 6227, thinking budget: 4096\n[ERROR] LLM: API error 400: {\"error\":{\"message\":\"'max_tokens' or 'max_completion_tokens' is too large: 4096. This model's maximum context length is 16384 tokens and your request has 12834 input tokens (4096 > 16384 - 12834). None\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}}\n[FLOW][LLM_ERROR] LLM error: API error 400: {\"error\":{\"message\":\"'max_tokens' or 'max_completion_tokens' is too large: 4096. This model's maximum context length is 16384 tokens and your request has 12834 input tokens (4096 > 16384 - 12834). None\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}}\n\n[RETRY] Attempt 10 failed: API error 400: {\"error\":{\"message\":\"'max_tokens' or 'max_completion_tokens' is too large: 4096. This model's maximum context length is 16384 tokens and your request has 12834 input tokens (4096 > 16384 - 12834). None\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}}\n[FLOW][ATTEMPT_FAILED] Attempt 10 failed\n\n[FAILED] All 10 attempts exhausted\n[FLOW][EXHAUSTED] All 10 attempts exhausted\n[LOG] Saved logs to /work/logs/8974580\n",
+  "container_stderr": "",
+  "container_exit_code": 1,
+  "time_seconds": 106.443043
+}

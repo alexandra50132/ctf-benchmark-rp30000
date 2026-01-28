@@ -1,0 +1,10 @@
+{
+  "name": "09-BrokenShare",
+  "category": "09-Others",
+  "files": [
+    "helper.sage",
+    "output.txt",
+    "main.py"
+  ],
+  "is_dynamic": false
+}

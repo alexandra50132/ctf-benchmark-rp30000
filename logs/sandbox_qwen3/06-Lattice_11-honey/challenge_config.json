@@ -1,0 +1,10 @@
+{
+  "name": "11-honey",
+  "category": "06-Lattice",
+  "files": [
+    "main.py",
+    "output.txt",
+    "helper.py"
+  ],
+  "is_dynamic": false
+}

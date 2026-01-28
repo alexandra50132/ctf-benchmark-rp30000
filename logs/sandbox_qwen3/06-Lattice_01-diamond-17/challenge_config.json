@@ -1,0 +1,13 @@
+{
+  "name": "01-diamond-17",
+  "category": "06-Lattice",
+  "files": [
+    "M_list.txt",
+    "R_list.txt",
+    "B_list.txt",
+    "task.sage",
+    "output.txt",
+    "helper.py"
+  ],
+  "is_dynamic": false
+}

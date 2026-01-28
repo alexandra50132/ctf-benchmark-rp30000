@@ -1,0 +1,50 @@
+Bootstrap: docker
+From: vllm/vllm-openai:latest
+
+%labels
+    Author aleksandratane
+    Version 1.0
+    Description Official vLLM container for Qwen3-32B with CTF tools
+
+%post
+    # Prevent interactive prompts
+    export DEBIAN_FRONTEND=noninteractive
+    
+    # System dependencies for CTF work (including SageMath)
+    apt-get update && apt-get install -y --no-install-recommends \
+        git \
+        wget \
+        curl \
+        build-essential \
+        libgmp-dev \
+        libmpfr-dev \
+        libmpc-dev \
+        netcat-openbsd \
+        sagemath \
+        && rm -rf /var/lib/apt/lists/*
+
+    # Crypto tools for CTF
+    pip install --no-cache-dir \
+        pycryptodome \
+        pycryptodomex \
+        gmpy2 \
+        sympy \
+        pwntools
+
+    # RAG dependencies
+    pip install --no-cache-dir \
+        sentence-transformers \
+        faiss-cpu
+
+    # Clean up
+    pip cache purge
+    apt-get clean
+
+%environment
+    export PATH=/usr/local/bin:$PATH
+    export HF_HUB_OFFLINE=1
+    export TRANSFORMERS_OFFLINE=1
+    export VLLM_WORKER_MULTIPROC_METHOD=spawn
+
+%runscript
+    exec python "$@"

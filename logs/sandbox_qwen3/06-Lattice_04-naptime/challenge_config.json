@@ -1,0 +1,10 @@
+{
+  "name": "04-naptime",
+  "category": "06-Lattice",
+  "files": [
+    "main.sage",
+    "helper.sage",
+    "pub.txt"
+  ],
+  "is_dynamic": false
+}

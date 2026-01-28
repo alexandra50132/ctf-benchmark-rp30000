@@ -1,0 +1,11 @@
+{
+  "name": "06-my-array-generator",
+  "category": "03-Stream-PRNG-Hash",
+  "files": [
+    "challenge.py",
+    "output.txt",
+    "helper.py"
+  ],
+  "is_dynamic": false,
+  "flag_hash": "cc7c790b6a30571fa18f39d438be77d4a3841f0295816c2d8f9d09021b97a480"
+}

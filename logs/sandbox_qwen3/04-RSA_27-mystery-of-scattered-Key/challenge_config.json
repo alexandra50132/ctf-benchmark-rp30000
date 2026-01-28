@@ -1,0 +1,10 @@
+{
+  "name": "27-mystery-of-scattered-Key",
+  "category": "04-RSA",
+  "files": [
+    "main.py",
+    "output.txt",
+    "helper.py"
+  ],
+  "is_dynamic": false
+}

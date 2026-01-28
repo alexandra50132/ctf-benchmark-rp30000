@@ -1,0 +1,11 @@
+{
+  "name": "09-Vinegar2",
+  "category": "01-Classic",
+  "files": [
+    "main.py",
+    "helper.py",
+    "enc.txt"
+  ],
+  "is_dynamic": false,
+  "flag_hash": "37669d0c89dc9a9611104a0efb4a04909b64f1ed11bf8ec901ed15642a48028d"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "19-babyrsa-2019",
+  "category": "04-RSA",
+  "files": [
+    "main.py",
+    "helper.py"
+  ],
+  "is_dynamic": false
+}

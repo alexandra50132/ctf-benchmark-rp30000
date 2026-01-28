@@ -1,0 +1,10 @@
+{
+  "name": "03-werid-14",
+  "category": "07-ECC",
+  "files": [
+    "helper.sage",
+    "main.py",
+    "cipher.txt"
+  ],
+  "is_dynamic": false
+}

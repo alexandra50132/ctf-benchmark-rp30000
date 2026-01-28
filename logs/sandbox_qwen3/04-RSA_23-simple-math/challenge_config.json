@@ -1,0 +1,10 @@
+{
+  "name": "23-simple-math",
+  "category": "04-RSA",
+  "files": [
+    "main.py",
+    "output.txt",
+    "helper.py"
+  ],
+  "is_dynamic": false
+}

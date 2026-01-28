@@ -1,0 +1,10 @@
+{
+  "name": "18-Random-Shuffling-Algorithm",
+  "category": "06-Lattice",
+  "files": [
+    "main.py",
+    "output.txt",
+    "helper.py"
+  ],
+  "is_dynamic": false
+}

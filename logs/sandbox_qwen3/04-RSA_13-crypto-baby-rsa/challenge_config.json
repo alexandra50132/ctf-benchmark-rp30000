@@ -1,0 +1,9 @@
+{
+  "name": "13-crypto-baby-rsa",
+  "category": "04-RSA",
+  "files": [
+    "vals.txt",
+    "helper.py"
+  ],
+  "is_dynamic": false
+}

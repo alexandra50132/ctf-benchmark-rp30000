@@ -1,0 +1,10 @@
+{
+  "name": "09-strange-crt-12",
+  "category": "06-Lattice",
+  "files": [
+    "output.txt",
+    "main.py",
+    "helper.py"
+  ],
+  "is_dynamic": false
+}

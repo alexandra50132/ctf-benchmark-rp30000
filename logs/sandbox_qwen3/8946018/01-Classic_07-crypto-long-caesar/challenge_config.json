@@ -1,0 +1,9 @@
+{
+  "name": "07-crypto-long-caesar",
+  "category": "01-Classic",
+  "files": [
+    "LoooongCaesarCipher.txt"
+  ],
+  "is_dynamic": false,
+  "flag_hash": "df994ec94a70085b8e50d8dc9bffe7b5d294808185cc5035d1377f874bcb7949"
+}

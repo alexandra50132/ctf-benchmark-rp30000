@@ -1,0 +1,8 @@
+{
+  "name": "02-selamat-pagi",
+  "category": "01-Classic",
+  "files": [
+    "message.txt"
+  ],
+  "is_dynamic": false
+}

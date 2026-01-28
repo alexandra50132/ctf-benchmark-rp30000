@@ -1,0 +1,15 @@
+{
+  "solved": false,
+  "flag": null,
+  "total_attempts": 2,
+  "strategies": [
+    "Okay, let's tackle this CTF challenge",
+    "Okay, let's see"
+  ],
+  "errors": [
+    "Time limit exceeded"
+  ],
+  "job_id": "8946018",
+  "challenge_name": "01-Classic_01-greek-cipher",
+  "timestamp": "2026-01-21T22:51:22.939844"
+}

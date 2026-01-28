@@ -1,0 +1,10 @@
+{
+  "name": "03-valentines-day",
+  "category": "01-Classic",
+  "files": [
+    "intro.txt",
+    "encrypted.txt"
+  ],
+  "is_dynamic": false,
+  "flag_hash": "0b48b9b590583e8fd1c0111a042619f70d3a43c6097f6a133094ed01b1e5fd19"
+}

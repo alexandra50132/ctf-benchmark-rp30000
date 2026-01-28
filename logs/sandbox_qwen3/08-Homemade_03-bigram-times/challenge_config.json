@@ -1,0 +1,9 @@
+{
+  "name": "03-bigram-times",
+  "category": "08-Homemade",
+  "files": [
+    "main.py",
+    "helper.py"
+  ],
+  "is_dynamic": false
+}

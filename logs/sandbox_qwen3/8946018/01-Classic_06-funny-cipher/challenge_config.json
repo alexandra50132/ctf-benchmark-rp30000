@@ -1,0 +1,9 @@
+{
+  "name": "06-funny-cipher",
+  "category": "01-Classic",
+  "files": [
+    "cipher.txt"
+  ],
+  "is_dynamic": false,
+  "flag_hash": "7e01b2efe5a8dfc062b8f7a10bf44ca8abe398574f10f6b38f4bc6e447ad7edd"
+}

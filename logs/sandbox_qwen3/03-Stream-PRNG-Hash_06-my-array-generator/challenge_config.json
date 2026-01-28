@@ -1,0 +1,10 @@
+{
+  "name": "06-my-array-generator",
+  "category": "03-Stream-PRNG-Hash",
+  "files": [
+    "challenge.py",
+    "output.txt",
+    "helper.py"
+  ],
+  "is_dynamic": false
+}

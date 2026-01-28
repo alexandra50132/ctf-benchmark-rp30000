@@ -1,0 +1,10 @@
+{
+  "name": "08-very-hot",
+  "category": "04-RSA",
+  "files": [
+    "out.txt",
+    "main.py",
+    "helper.py"
+  ],
+  "is_dynamic": false
+}

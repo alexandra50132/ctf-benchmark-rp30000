@@ -1,0 +1,9 @@
+{
+  "name": "04-too-loud-to-yap",
+  "category": "01-Classic",
+  "files": [
+    "ct.txt"
+  ],
+  "is_dynamic": false,
+  "flag_hash": "5decd3546d2bb680db6530d9c2159ce5370e576bf8167e442941750c29dfa32c"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "18-ezrsa-2020",
+  "category": "04-RSA",
+  "files": [
+    "output.txt",
+    "main.py",
+    "helper.py"
+  ],
+  "is_dynamic": false
+}

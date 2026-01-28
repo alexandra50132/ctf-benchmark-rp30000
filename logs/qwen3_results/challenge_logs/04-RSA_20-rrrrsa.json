@@ -1,0 +1,14 @@
+{
+  "name": "20-rrrrsa",
+  "category": "04-RSA",
+  "type": "STATIC",
+  "solved": false,
+  "extracted_flag": null,
+  "expected_flag": "GWHT{3aadab41754799f978669d53e64a3aca}",
+  "total_attempts": 0,
+  "strategies": [],
+  "container_stdout": "",
+  "container_stderr": "  File \"/work/qwen_agent_worker.py\", line 251\n    \\\"\\\"\\\"Submit flag for verification.\n     ^\nSyntaxError: unexpected character after line continuation character\n",
+  "container_exit_code": 1,
+  "time_seconds": 0.874742
+}

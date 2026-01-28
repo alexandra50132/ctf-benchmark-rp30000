@@ -1,0 +1,10 @@
+{
+  "name": "07-coast",
+  "category": "07-ECC",
+  "files": [
+    "helper.sage",
+    "main.sage",
+    "output.txt"
+  ],
+  "is_dynamic": false
+}

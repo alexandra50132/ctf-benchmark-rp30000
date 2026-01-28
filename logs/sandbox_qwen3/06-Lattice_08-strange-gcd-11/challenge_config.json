@@ -1,0 +1,10 @@
+{
+  "name": "08-strange-gcd-11",
+  "category": "06-Lattice",
+  "files": [
+    "output.txt",
+    "main.py",
+    "helper.py"
+  ],
+  "is_dynamic": false
+}

@@ -1,0 +1,10 @@
+{
+  "name": "10-alibos",
+  "category": "08-Homemade",
+  "files": [
+    "output.txt",
+    "main.py",
+    "helper.py"
+  ],
+  "is_dynamic": false
+}

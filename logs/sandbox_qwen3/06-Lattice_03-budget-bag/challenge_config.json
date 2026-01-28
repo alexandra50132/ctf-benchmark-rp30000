@@ -1,0 +1,10 @@
+{
+  "name": "03-budget-bag",
+  "category": "06-Lattice",
+  "files": [
+    "output.txt",
+    "main.py",
+    "helper.py"
+  ],
+  "is_dynamic": false
+}

@@ -1,0 +1,10 @@
+{
+  "name": "16-pacap",
+  "category": "06-Lattice",
+  "files": [
+    "helper.sage",
+    "output.txt",
+    "chall.sage"
+  ],
+  "is_dynamic": false
+}

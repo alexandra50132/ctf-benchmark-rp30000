@@ -1,0 +1,4 @@
+  File "/work/qwen_agent_worker.py", line 251
+    \"\"\"Submit flag for verification.
+     ^
+SyntaxError: unexpected character after line continuation character

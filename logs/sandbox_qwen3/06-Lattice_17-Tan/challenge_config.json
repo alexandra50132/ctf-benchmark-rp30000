@@ -1,0 +1,9 @@
+{
+  "name": "17-Tan",
+  "category": "06-Lattice",
+  "files": [
+    "helper.sage",
+    "tan.sage"
+  ],
+  "is_dynamic": false
+}

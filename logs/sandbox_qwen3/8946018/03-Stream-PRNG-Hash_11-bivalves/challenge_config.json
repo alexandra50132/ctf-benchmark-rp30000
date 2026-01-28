@@ -1,0 +1,11 @@
+{
+  "name": "11-bivalves",
+  "category": "03-Stream-PRNG-Hash",
+  "files": [
+    "main.py",
+    "output.txt",
+    "helper.py"
+  ],
+  "is_dynamic": false,
+  "flag_hash": "169d2de6ebff56a4499576b676221e1fe8756e5832de400d8a9cf437b6b8be12"
+}

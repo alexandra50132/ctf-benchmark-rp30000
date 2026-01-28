@@ -1,0 +1,11 @@
+{
+  "name": "08-very-hot",
+  "category": "04-RSA",
+  "files": [
+    "out.txt",
+    "main.py",
+    "helper.py"
+  ],
+  "is_dynamic": false,
+  "flag_hash": "e30ef2235ae579c8aed54c82128e561804c66bf50b910e1b156ced35f691877a"
+}

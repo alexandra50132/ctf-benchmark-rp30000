@@ -1,0 +1,10 @@
+{
+  "name": "20-squares-vs-cubes",
+  "category": "06-Lattice",
+  "files": [
+    "output.txt",
+    "main.py",
+    "helper.py"
+  ],
+  "is_dynamic": false
+}

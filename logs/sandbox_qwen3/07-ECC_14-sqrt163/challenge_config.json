@@ -1,0 +1,9 @@
+{
+  "name": "14-sqrt163",
+  "category": "07-ECC",
+  "files": [
+    "helper.sage",
+    "main.sage"
+  ],
+  "is_dynamic": false
+}

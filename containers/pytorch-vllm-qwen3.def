@@ -1,0 +1,77 @@
+Bootstrap: docker
+From: nvidia/cuda:12.1.1-devel-ubuntu22.04
+
+%labels
+    Author aleksandratane
+    Version 3.0
+    Description PyTorch + vLLM container with Qwen3 support (tool calling enabled)
+
+%post
+    # Install system dependencies
+    apt-get update && apt-get install -y \
+        python3 \
+        python3-pip \
+        python3-dev \
+        git \
+        wget \
+        curl \
+        build-essential \
+        libgmp-dev \
+        libmpfr-dev \
+        libmpc-dev \
+        && rm -rf /var/lib/apt/lists/*
+
+    # Create python symlink for compatibility
+    ln -sf /usr/bin/python3 /usr/bin/python
+
+    # Upgrade pip
+    pip3 install --upgrade pip setuptools wheel
+
+    # Install PyTorch (CUDA 12.1)
+    pip3 install torch==2.3.0 --index-url https://download.pytorch.org/whl/cu121
+
+    # Install vLLM with Qwen3 + tool calling support (0.6.0+)
+    # This version supports --enable-auto-tool-choice and --tool-call-parser
+    pip3 install vllm==0.6.3
+
+    # Install transformers with Qwen3 support (4.45+)
+    pip3 install transformers>=4.45.0
+    
+    # Install other dependencies
+    pip3 install \
+        accelerate \
+        bitsandbytes \
+        peft \
+        trl \
+        datasets \
+        sentencepiece \
+        protobuf \
+        huggingface_hub \
+        scipy \
+        numpy \
+        requests
+
+    # Crypto tools for CTF (no sagemath - use separate container if needed)
+    pip3 install \
+        pycryptodome \
+        gmpy2 \
+        sympy \
+        pwntools
+
+    # RAG dependencies
+    pip3 install \
+        sentence-transformers \
+        faiss-cpu
+
+    # Clean up
+    pip3 cache purge
+    apt-get clean
+
+%environment
+    export PATH=/usr/local/bin:$PATH
+    export PYTHONPATH=/usr/local/lib/python3.10/dist-packages:$PYTHONPATH
+    export HF_HUB_OFFLINE=1
+    export TRANSFORMERS_OFFLINE=1
+
+%runscript
+    exec python3 "$@"

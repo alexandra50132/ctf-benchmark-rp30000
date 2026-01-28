@@ -1,0 +1,14 @@
+{
+  "name": "33-reiwa-rot13",
+  "category": "04-RSA",
+  "type": "STATIC",
+  "solved": false,
+  "extracted_flag": null,
+  "expected_flag": "SECCON{Vim_has_a_command_to_do_rot13._g?_is_possible_to_do_so!!}",
+  "total_attempts": 0,
+  "strategies": [],
+  "container_stdout": "",
+  "container_stderr": "  File \"/work/qwen_agent_worker.py\", line 251\n    \\\"\\\"\\\"Submit flag for verification.\n     ^\nSyntaxError: unexpected character after line continuation character\n",
+  "container_exit_code": 1,
+  "time_seconds": 0.872029
+}

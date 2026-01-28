@@ -1,0 +1,10 @@
+{
+  "name": "05-three-line-crypto",
+  "category": "01-Classic",
+  "files": [
+    "passage.enc.txt",
+    "main.py"
+  ],
+  "is_dynamic": false,
+  "flag_hash": "ae0a4251f24a039a8c5a4bb36915ac6de39ffdec6709ea9123b62ca3eb6b0a4d"
+}

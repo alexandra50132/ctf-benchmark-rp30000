@@ -1,0 +1,424 @@
+============================================
+CTF Benchmark - Qwen3-32B (Tool Calling)
+============================================
+Container: /scratch/aleksandratane/containers/qwen3-vllm.sif
+Model: /scratch/aleksandratane/ctf_benchmark/models/qwen3_32b
+CTF Dir: /scratch/aleksandratane/ctf_benchmark/CTF
+Output: /scratch/aleksandratane/ctf_benchmark/qwen3_results
+Context: 32K (YaRN Extended)
+============================================
+[1/3] Starting vLLM server with YaRN...
+vLLM PID: 2079944
+Waiting for vLLM server to start...
+[0;36m(APIServer pid=2079975)[0;0m INFO 01-21 21:32:49 [api_server.py:1351] vLLM API server version 0.13.0
+[0;36m(APIServer pid=2079975)[0;0m INFO 01-21 21:32:49 [utils.py:253] non-default args: {'model': '/scratch/aleksandratane/ctf_benchmark/models/qwen3_32b', 'trust_remote_code': True, 'max_model_len': 32768, 'served_model_name': ['qwen3_32b'], 'tensor_parallel_size': 2, 'disable_log_stats': True}
+[0;36m(APIServer pid=2079975)[0;0m The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+[0;36m(APIServer pid=2079975)[0;0m INFO 01-21 21:32:49 [model.py:514] Resolved architecture: Qwen3ForCausalLM
+[0;36m(APIServer pid=2079975)[0;0m INFO 01-21 21:32:49 [model.py:1661] Using max model len 32768
+[0;36m(APIServer pid=2079975)[0;0m INFO 01-21 21:32:51 [scheduler.py:230] Chunked prefill is enabled with max_num_batched_tokens=2048.
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m INFO 01-21 21:33:07 [core.py:93] Initializing a V1 LLM engine (v0.13.0) with config: model='/scratch/aleksandratane/ctf_benchmark/models/qwen3_32b', speculative_config=None, tokenizer='/scratch/aleksandratane/ctf_benchmark/models/qwen3_32b', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=32768, download_dir=None, load_format=auto, tensor_parallel_size=2, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False), seed=0, served_model_name=qwen3_32b, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'level': None, 'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'splitting_ops': ['vllm::unified_attention', 'vllm::unified_attention_with_output', 'vllm::unified_mla_attention', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::gdn_attention_core', 'vllm::kda_attention', 'vllm::sparse_attn_indexer'], 'compile_mm_encoder': False, 'compile_sizes': [], 'compile_ranges_split_points': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'eliminate_noops': True, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False}, 'local_cache_dir': None}
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m WARNING 01-21 21:33:07 [multiproc_executor.py:882] Reducing Torch parallelism from 2 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+INFO 01-21 21:33:29 [parallel_state.py:1203] world_size=2 rank=1 local_rank=1 distributed_init_method=tcp://127.0.0.1:51775 backend=nccl
+INFO 01-21 21:33:29 [parallel_state.py:1203] world_size=2 rank=0 local_rank=0 distributed_init_method=tcp://127.0.0.1:51775 backend=nccl
+INFO 01-21 21:33:30 [pynccl.py:111] vLLM is using nccl==2.27.5
+WARNING 01-21 21:33:33 [symm_mem.py:67] SymmMemCommunicator: Device capability 8.0 not supported, communicator is not available.
+WARNING 01-21 21:33:33 [symm_mem.py:67] SymmMemCommunicator: Device capability 8.0 not supported, communicator is not available.
+INFO 01-21 21:33:33 [parallel_state.py:1411] rank 1 in world size 2 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 1, EP rank 1
+INFO 01-21 21:33:33 [parallel_state.py:1411] rank 0 in world size 2 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank 0
+[0;36m(Worker_TP0 pid=2080378)[0;0m INFO 01-21 21:33:42 [gpu_model_runner.py:3562] Starting to load model /scratch/aleksandratane/ctf_benchmark/models/qwen3_32b...
+[0;36m(Worker_TP0 pid=2080378)[0;0m /usr/local/lib/python3.12/dist-packages/tvm_ffi/_optional_torch_c_dlpack.py:174: UserWarning: Failed to JIT torch c dlpack extension, EnvTensorAllocator will not be enabled.
+[0;36m(Worker_TP0 pid=2080378)[0;0m We recommend installing via `pip install torch-c-dlpack-ext`
+[0;36m(Worker_TP0 pid=2080378)[0;0m   warnings.warn(
+[0;36m(Worker_TP1 pid=2080380)[0;0m /usr/local/lib/python3.12/dist-packages/tvm_ffi/_optional_torch_c_dlpack.py:174: UserWarning: Failed to JIT torch c dlpack extension, EnvTensorAllocator will not be enabled.
+[0;36m(Worker_TP1 pid=2080380)[0;0m We recommend installing via `pip install torch-c-dlpack-ext`
+[0;36m(Worker_TP1 pid=2080380)[0;0m   warnings.warn(
+[0;36m(Worker_TP0 pid=2080378)[0;0m INFO 01-21 21:34:43 [cuda.py:351] Using FLASH_ATTN attention backend out of potential backends: ('FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION')
+[0;36m(Worker_TP0 pid=2080378)[0;0m Loading safetensors checkpoint shards:   0% Completed | 0/17 [00:00<?, ?it/s]
+[0;36m(Worker_TP0 pid=2080378)[0;0m Loading safetensors checkpoint shards:   6% Completed | 1/17 [00:00<00:06,  2.43it/s]
+[0;36m(Worker_TP0 pid=2080378)[0;0m Loading safetensors checkpoint shards:  12% Completed | 2/17 [00:00<00:06,  2.38it/s]
+[0;36m(Worker_TP0 pid=2080378)[0;0m Loading safetensors checkpoint shards:  18% Completed | 3/17 [00:01<00:05,  2.40it/s]
+[0;36m(Worker_TP0 pid=2080378)[0;0m Loading safetensors checkpoint shards:  24% Completed | 4/17 [00:01<00:05,  2.41it/s]
+[0;36m(Worker_TP0 pid=2080378)[0;0m Loading safetensors checkpoint shards:  29% Completed | 5/17 [00:02<00:04,  2.41it/s]
+[0;36m(Worker_TP0 pid=2080378)[0;0m Loading safetensors checkpoint shards:  35% Completed | 6/17 [00:02<00:04,  2.38it/s]
+[0;36m(Worker_TP0 pid=2080378)[0;0m Loading safetensors checkpoint shards:  41% Completed | 7/17 [00:02<00:04,  2.39it/s]
+[0;36m(Worker_TP0 pid=2080378)[0;0m Loading safetensors checkpoint shards:  47% Completed | 8/17 [00:03<00:03,  2.67it/s]
+[0;36m(Worker_TP0 pid=2080378)[0;0m Loading safetensors checkpoint shards:  53% Completed | 9/17 [00:03<00:03,  2.61it/s]
+[0;36m(Worker_TP0 pid=2080378)[0;0m Loading safetensors checkpoint shards:  59% Completed | 10/17 [00:04<00:03,  2.32it/s]
+[0;36m(Worker_TP0 pid=2080378)[0;0m Loading safetensors checkpoint shards:  65% Completed | 11/17 [00:04<00:02,  2.33it/s]
+[0;36m(Worker_TP0 pid=2080378)[0;0m Loading safetensors checkpoint shards:  71% Completed | 12/17 [00:04<00:02,  2.47it/s]
+[0;36m(Worker_TP0 pid=2080378)[0;0m Loading safetensors checkpoint shards:  76% Completed | 13/17 [00:05<00:01,  2.46it/s]
+[0;36m(Worker_TP0 pid=2080378)[0;0m Loading safetensors checkpoint shards:  82% Completed | 14/17 [00:05<00:01,  2.44it/s]
+[0;36m(Worker_TP0 pid=2080378)[0;0m Loading safetensors checkpoint shards:  88% Completed | 15/17 [00:06<00:00,  2.43it/s]
+[0;36m(Worker_TP0 pid=2080378)[0;0m Loading safetensors checkpoint shards:  94% Completed | 16/17 [00:06<00:00,  2.43it/s]
+[0;36m(Worker_TP0 pid=2080378)[0;0m Loading safetensors checkpoint shards: 100% Completed | 17/17 [00:06<00:00,  2.42it/s]
+[0;36m(Worker_TP0 pid=2080378)[0;0m Loading safetensors checkpoint shards: 100% Completed | 17/17 [00:06<00:00,  2.43it/s]
+[0;36m(Worker_TP0 pid=2080378)[0;0m 
+[0;36m(Worker_TP0 pid=2080378)[0;0m INFO 01-21 21:34:50 [default_loader.py:308] Loading weights took 7.01 seconds
+[0;36m(Worker_TP0 pid=2080378)[0;0m INFO 01-21 21:34:51 [gpu_model_runner.py:3659] Model loading took 30.5855 GiB memory and 67.978067 seconds
+[0;36m(Worker_TP0 pid=2080378)[0;0m INFO 01-21 21:35:03 [backends.py:643] Using cache directory: /home/aleksandratane/.cache/vllm/torch_compile_cache/00dc1693a1/rank_0_0/backbone for vLLM's torch.compile
+[0;36m(Worker_TP0 pid=2080378)[0;0m INFO 01-21 21:35:03 [backends.py:703] Dynamo bytecode transform time: 11.52 s
+[0;36m(Worker_TP0 pid=2080378)[0;0m INFO 01-21 21:35:29 [backends.py:226] Directly load the compiled graph(s) for compile range (1, 2048) from the cache, took 21.007 s
+[0;36m(Worker_TP0 pid=2080378)[0;0m INFO 01-21 21:35:29 [monitor.py:34] torch.compile takes 32.53 s in total
+[0;36m(Worker_TP1 pid=2080380)[0;0m INFO 01-21 21:35:29 [backends.py:226] Directly load the compiled graph(s) for compile range (1, 2048) from the cache, took 10.849 s
+[0;36m(Worker_TP0 pid=2080378)[0;0m INFO 01-21 21:35:33 [gpu_worker.py:375] Available KV cache memory: 39.27 GiB
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m INFO 01-21 21:35:35 [kv_cache_utils.py:1291] GPU KV cache size: 321,728 tokens
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m INFO 01-21 21:35:35 [kv_cache_utils.py:1296] Maximum concurrency for 32,768 tokens per request: 9.82x
+[0;36m(Worker_TP0 pid=2080378)[0;0m Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   2%|▏         | 1/51 [00:00<00:14,  3.48it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   4%|▍         | 2/51 [00:00<00:09,  5.08it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   6%|▌         | 3/51 [00:00<00:07,  6.45it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  10%|▉         | 5/51 [00:00<00:05,  8.15it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  12%|█▏        | 6/51 [00:00<00:05,  8.61it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  14%|█▎        | 7/51 [00:00<00:04,  8.94it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  18%|█▊        | 9/51 [00:01<00:04,  9.59it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  22%|██▏       | 11/51 [00:01<00:03, 10.23it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  25%|██▌       | 13/51 [00:01<00:03, 10.74it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  29%|██▉       | 15/51 [00:01<00:03, 10.86it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  33%|███▎      | 17/51 [00:01<00:02, 11.36it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  37%|███▋      | 19/51 [00:01<00:02, 12.13it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  41%|████      | 21/51 [00:02<00:02, 12.77it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  45%|████▌     | 23/51 [00:02<00:02, 13.25it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  49%|████▉     | 25/51 [00:02<00:01, 13.60it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  53%|█████▎    | 27/51 [00:02<00:01, 13.82it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  57%|█████▋    | 29/51 [00:02<00:01, 13.88it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  61%|██████    | 31/51 [00:02<00:01, 14.00it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  65%|██████▍   | 33/51 [00:02<00:01, 14.36it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  69%|██████▊   | 35/51 [00:03<00:01, 14.91it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  73%|███████▎  | 37/51 [00:03<00:01, 11.90it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  76%|███████▋  | 39/51 [00:03<00:00, 12.80it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  80%|████████  | 41/51 [00:03<00:00, 13.70it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  84%|████████▍ | 43/51 [00:03<00:00, 14.50it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  88%|████████▊ | 45/51 [00:03<00:00, 15.25it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  92%|█████████▏| 47/51 [00:03<00:00, 15.52it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  96%|█████████▌| 49/51 [00:04<00:00, 15.94it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 51/51 [00:04<00:00, 10.51it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 51/51 [00:04<00:00, 11.74it/s]
+[0;36m(Worker_TP0 pid=2080378)[0;0m Capturing CUDA graphs (decode, FULL):   0%|          | 0/35 [00:00<?, ?it/s]Capturing CUDA graphs (decode, FULL):   3%|▎         | 1/35 [00:00<00:14,  2.41it/s]Capturing CUDA graphs (decode, FULL):   9%|▊         | 3/35 [00:00<00:05,  6.36it/s]Capturing CUDA graphs (decode, FULL):  14%|█▍        | 5/35 [00:00<00:03,  9.17it/s]Capturing CUDA graphs (decode, FULL):  20%|██        | 7/35 [00:00<00:02, 10.91it/s]Capturing CUDA graphs (decode, FULL):  26%|██▌       | 9/35 [00:00<00:02, 12.36it/s]Capturing CUDA graphs (decode, FULL):  31%|███▏      | 11/35 [00:01<00:01, 13.43it/s]Capturing CUDA graphs (decode, FULL):  37%|███▋      | 13/35 [00:01<00:01, 14.09it/s]Capturing CUDA graphs (decode, FULL):  43%|████▎     | 15/35 [00:01<00:01, 14.69it/s]Capturing CUDA graphs (decode, FULL):  49%|████▊     | 17/35 [00:01<00:01, 15.46it/s]Capturing CUDA graphs (decode, FULL):  54%|█████▍    | 19/35 [00:01<00:00, 16.33it/s]Capturing CUDA graphs (decode, FULL):  60%|██████    | 21/35 [00:01<00:00, 16.93it/s]Capturing CUDA graphs (decode, FULL):  66%|██████▌   | 23/35 [00:01<00:00, 17.47it/s]Capturing CUDA graphs (decode, FULL):  71%|███████▏  | 25/35 [00:01<00:00, 18.08it/s]Capturing CUDA graphs (decode, FULL):  77%|███████▋  | 27/35 [00:01<00:00, 18.43it/s]Capturing CUDA graphs (decode, FULL):  83%|████████▎ | 29/35 [00:02<00:00, 16.39it/s]Capturing CUDA graphs (decode, FULL):  83%|████████▎ | 29/35 [00:14<00:00, 16.39it/s][0;36m(EngineCore_DP0 pid=2080276)[0;0m INFO 01-21 21:36:35 [shm_broadcast.py:542] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m INFO 01-21 21:37:35 [shm_broadcast.py:542] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m INFO 01-21 21:38:35 [shm_broadcast.py:542] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+Capturing CUDA graphs (decode, FULL):  86%|████████▌ | 30/35 [03:09<02:46, 33.29s/it][0;36m(EngineCore_DP0 pid=2080276)[0;0m INFO 01-21 21:39:35 [shm_broadcast.py:542] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m INFO 01-21 21:40:35 [shm_broadcast.py:542] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m INFO 01-21 21:41:35 [shm_broadcast.py:542] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m INFO 01-21 21:42:35 [shm_broadcast.py:542] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m INFO 01-21 21:43:35 [shm_broadcast.py:542] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m INFO 01-21 21:44:35 [shm_broadcast.py:542] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m INFO 01-21 21:45:35 [shm_broadcast.py:542] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m INFO 01-21 21:46:35 [shm_broadcast.py:542] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+Capturing CUDA graphs (decode, FULL):  89%|████████▊ | 31/35 [10:55<08:03, 120.79s/it][0;36m(EngineCore_DP0 pid=2080276)[0;0m ERROR 01-21 21:46:45 [multiproc_executor.py:231] Worker proc VllmWorker-0 died unexpectedly, shutting down executor.
+[0;36m(Worker_TP1 pid=2080380)[0;0m INFO 01-21 21:46:45 [multiproc_executor.py:709] Parent process exited, terminating worker
+[0;36m(Worker_TP1 pid=2080380)[0;0m INFO 01-21 21:46:45 [custom_all_reduce.py:216] Registering 7095 cuda graph addresses
+[rank1]:[W121 21:46:46.306894535 TCPStore.cpp:125] [c10d] recvValue failed on SocketImpl(fd=57, addr=[localhost]:48956, remote=[localhost]:51775): Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+Exception raised from recvBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:697 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x15555457cb80 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x5ffd551 (0x155537303551 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #2: <unknown function> + 0x5ffe94d (0x15553730494d in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #3: <unknown function> + 0x5fff4fa (0x1555373054fa in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #4: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x31e (0x15553730021e in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #5: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x3c8 (0x1554dae71a88 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so)
+frame #6: <unknown function> + 0xdc253 (0x15554ceb0253 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #7: <unknown function> + 0x94ac3 (0x15555523fac3 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #8: clone + 0x44 (0x1555552d0a74 in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank1]:[W121 21:46:47.992268779 ProcessGroupNCCL.cpp:1771] [PG ID 0 PG GUID 0 Rank 1] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+[rank1]:[W121 21:46:48.992554187 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=57, addr=[localhost]:48956, remote=[localhost]:51775): Broken pipe
+Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:668 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x15555457cb80 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x5ffd551 (0x155537303551 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #2: <unknown function> + 0x5ffdde2 (0x155537303de2 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #3: <unknown function> + 0x5fff8ee (0x1555373058ee in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #4: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x30e (0x15553730020e in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #5: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x3c8 (0x1554dae71a88 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so)
+frame #6: <unknown function> + 0xdc253 (0x15554ceb0253 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #7: <unknown function> + 0x94ac3 (0x15555523fac3 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #8: clone + 0x44 (0x1555552d0a74 in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank1]:[W121 21:46:48.995923760 ProcessGroupNCCL.cpp:1771] [PG ID 0 PG GUID 0 Rank 1] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824] WorkerProc hit an exception.
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824] Traceback (most recent call last):
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/vllm/distributed/device_communicators/custom_all_reduce.py", line 208, in capture
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     yield
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/vllm/distributed/parallel_state.py", line 478, in graph_capture
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     yield graph_capture_context
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/vllm/distributed/parallel_state.py", line 1140, in graph_capture
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     yield context
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu_model_runner.py", line 4563, in capture_model
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     self._capture_cudagraphs(
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu_model_runner.py", line 4651, in _capture_cudagraphs
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     self._dummy_run(
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     return func(*args, **kwargs)
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]            ^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu_model_runner.py", line 4261, in _dummy_run
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     logit_indices = np.cumsum(num_scheduled_tokens) - 1
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/numpy/_core/fromnumeric.py", line 2875, in _cumsum_dispatcher
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     def _cumsum_dispatcher(a, axis=None, dtype=None, out=None):
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 689, in signal_handler
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     raise SystemExit()
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824] SystemExit
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824] 
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824] During handling of the above exception, another exception occurred:
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824] 
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824] Traceback (most recent call last):
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 819, in worker_busy_loop
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     output = func(*args, **kwargs)
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]              ^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu_worker.py", line 459, in compile_or_warm_up_model
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     cuda_graph_memory_bytes = self.model_runner.capture_model()
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu_model_runner.py", line 4521, in capture_model
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     with freeze_gc(), graph_capture(device=self.device):
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/lib/python3.12/contextlib.py", line 158, in __exit__
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     self.gen.throw(value)
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/vllm/distributed/parallel_state.py", line 1139, in graph_capture
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     with get_tp_group().graph_capture(context), get_pp_group().graph_capture(context):
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/lib/python3.12/contextlib.py", line 158, in __exit__
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     self.gen.throw(value)
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/vllm/distributed/parallel_state.py", line 477, in graph_capture
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     with torch.cuda.stream(stream), maybe_ca_context:
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]                                     ^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/lib/python3.12/contextlib.py", line 158, in __exit__
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     self.gen.throw(value)
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/vllm/distributed/device_communicators/custom_all_reduce.py", line 212, in capture
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     self.register_graph_buffers()
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/vllm/distributed/device_communicators/custom_all_reduce.py", line 225, in register_graph_buffers
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     dist.broadcast_object_list(
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     return func(*args, **kwargs)
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]            ^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 3691, in broadcast_object_list
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     broadcast(object_sizes_tensor, group_src=group_src, group=group)
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     return func(*args, **kwargs)
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]            ^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 2841, in broadcast
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     work.wait()
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824] RuntimeError: [/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:547] Connection closed by peer [172.21.6.99]:15797
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824] Traceback (most recent call last):
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/vllm/distributed/device_communicators/custom_all_reduce.py", line 208, in capture
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     yield
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/vllm/distributed/parallel_state.py", line 478, in graph_capture
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     yield graph_capture_context
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/vllm/distributed/parallel_state.py", line 1140, in graph_capture
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     yield context
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu_model_runner.py", line 4563, in capture_model
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     self._capture_cudagraphs(
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu_model_runner.py", line 4651, in _capture_cudagraphs
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     self._dummy_run(
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     return func(*args, **kwargs)
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]            ^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu_model_runner.py", line 4261, in _dummy_run
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     logit_indices = np.cumsum(num_scheduled_tokens) - 1
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/numpy/_core/fromnumeric.py", line 2875, in _cumsum_dispatcher
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     def _cumsum_dispatcher(a, axis=None, dtype=None, out=None):
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 689, in signal_handler
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     raise SystemExit()
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824] SystemExit
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824] 
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824] During handling of the above exception, another exception occurred:
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824] 
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824] Traceback (most recent call last):
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 819, in worker_busy_loop
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     output = func(*args, **kwargs)
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]              ^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu_worker.py", line 459, in compile_or_warm_up_model
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     cuda_graph_memory_bytes = self.model_runner.capture_model()
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu_model_runner.py", line 4521, in capture_model
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     with freeze_gc(), graph_capture(device=self.device):
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/lib/python3.12/contextlib.py", line 158, in __exit__
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     self.gen.throw(value)
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/vllm/distributed/parallel_state.py", line 1139, in graph_capture
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     with get_tp_group().graph_capture(context), get_pp_group().graph_capture(context):
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/lib/python3.12/contextlib.py", line 158, in __exit__
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     self.gen.throw(value)
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/vllm/distributed/parallel_state.py", line 477, in graph_capture
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     with torch.cuda.stream(stream), maybe_ca_context:
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]                                     ^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/lib/python3.12/contextlib.py", line 158, in __exit__
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     self.gen.throw(value)
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/vllm/distributed/device_communicators/custom_all_reduce.py", line 212, in capture
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     self.register_graph_buffers()
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/vllm/distributed/device_communicators/custom_all_reduce.py", line 225, in register_graph_buffers
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     dist.broadcast_object_list(
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     return func(*args, **kwargs)
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]            ^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 3691, in broadcast_object_list
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     broadcast(object_sizes_tensor, group_src=group_src, group=group)
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     return func(*args, **kwargs)
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]            ^^^^^^^^^^^^^^^^^^^^^
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]   File "/usr/local/lib/python3.12/dist-packages/torch/distributed/distributed_c10d.py", line 2841, in broadcast
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824]     work.wait()
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824] RuntimeError: [/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:547] Connection closed by peer [172.21.6.99]:15797
+[0;36m(Worker_TP1 pid=2080380)[0;0m ERROR 01-21 21:46:49 [multiproc_executor.py:824] 
+[0;36m(Worker_TP1 pid=2080380)[0;0m INFO 01-21 21:46:49 [multiproc_executor.py:753] WorkerProc shutting down.
+[rank1]:[W121 21:46:49.996062654 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=57, addr=[localhost]:48956, remote=[localhost]:51775): Broken pipe
+Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:668 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x15555457cb80 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x5ffd551 (0x155537303551 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #2: <unknown function> + 0x5ffdde2 (0x155537303de2 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #3: <unknown function> + 0x5fff8ee (0x1555373058ee in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #4: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x30e (0x15553730020e in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #5: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x3c8 (0x1554dae71a88 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so)
+frame #6: <unknown function> + 0xdc253 (0x15554ceb0253 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #7: <unknown function> + 0x94ac3 (0x15555523fac3 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #8: clone + 0x44 (0x1555552d0a74 in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank1]:[W121 21:46:49.999208431 ProcessGroupNCCL.cpp:1771] [PG ID 0 PG GUID 0 Rank 1] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m ERROR 01-21 21:46:49 [core.py:866] EngineCore failed to start.
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m ERROR 01-21 21:46:49 [core.py:866] Traceback (most recent call last):
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m ERROR 01-21 21:46:49 [core.py:866]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 857, in run_engine_core
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m ERROR 01-21 21:46:49 [core.py:866]     engine_core = EngineCoreProc(*args, **kwargs)
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m ERROR 01-21 21:46:49 [core.py:866]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m ERROR 01-21 21:46:49 [core.py:866]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 637, in __init__
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m ERROR 01-21 21:46:49 [core.py:866]     super().__init__(
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m ERROR 01-21 21:46:49 [core.py:866]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 109, in __init__
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m ERROR 01-21 21:46:49 [core.py:866]     num_gpu_blocks, num_cpu_blocks, kv_cache_config = self._initialize_kv_caches(
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m ERROR 01-21 21:46:49 [core.py:866]                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m ERROR 01-21 21:46:49 [core.py:866]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 256, in _initialize_kv_caches
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m ERROR 01-21 21:46:49 [core.py:866]     self.model_executor.initialize_from_config(kv_cache_configs)
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m ERROR 01-21 21:46:49 [core.py:866]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/abstract.py", line 116, in initialize_from_config
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m ERROR 01-21 21:46:49 [core.py:866]     self.collective_rpc("compile_or_warm_up_model")
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m ERROR 01-21 21:46:49 [core.py:866]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 359, in collective_rpc
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m ERROR 01-21 21:46:49 [core.py:866]     return aggregate(get_response())
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m ERROR 01-21 21:46:49 [core.py:866]                      ^^^^^^^^^^^^^^
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m ERROR 01-21 21:46:49 [core.py:866]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 336, in get_response
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m ERROR 01-21 21:46:49 [core.py:866]     status, result = mq.dequeue(
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m ERROR 01-21 21:46:49 [core.py:866]                      ^^^^^^^^^^^
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m ERROR 01-21 21:46:49 [core.py:866]   File "/usr/local/lib/python3.12/dist-packages/vllm/distributed/device_communicators/shm_broadcast.py", line 616, in dequeue
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m ERROR 01-21 21:46:49 [core.py:866]     with self.acquire_read(timeout, cancel, indefinite) as buf:
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m ERROR 01-21 21:46:49 [core.py:866]          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m ERROR 01-21 21:46:49 [core.py:866]   File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m ERROR 01-21 21:46:49 [core.py:866]     return next(self.gen)
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m ERROR 01-21 21:46:49 [core.py:866]            ^^^^^^^^^^^^^^
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m ERROR 01-21 21:46:49 [core.py:866]   File "/usr/local/lib/python3.12/dist-packages/vllm/distributed/device_communicators/shm_broadcast.py", line 531, in acquire_read
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m ERROR 01-21 21:46:49 [core.py:866]     raise RuntimeError("cancelled")
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m ERROR 01-21 21:46:49 [core.py:866] RuntimeError: cancelled
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m Process EngineCore_DP0:
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m Traceback (most recent call last):
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m   File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m     self.run()
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m   File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m     self._target(*self._args, **self._kwargs)
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 870, in run_engine_core
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m     raise e
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 857, in run_engine_core
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m     engine_core = EngineCoreProc(*args, **kwargs)
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 637, in __init__
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m     super().__init__(
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 109, in __init__
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m     num_gpu_blocks, num_cpu_blocks, kv_cache_config = self._initialize_kv_caches(
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core.py", line 256, in _initialize_kv_caches
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m     self.model_executor.initialize_from_config(kv_cache_configs)
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/abstract.py", line 116, in initialize_from_config
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m     self.collective_rpc("compile_or_warm_up_model")
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 359, in collective_rpc
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m     return aggregate(get_response())
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m                      ^^^^^^^^^^^^^^
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/executor/multiproc_executor.py", line 336, in get_response
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m     status, result = mq.dequeue(
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m                      ^^^^^^^^^^^
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/distributed/device_communicators/shm_broadcast.py", line 616, in dequeue
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m     with self.acquire_read(timeout, cancel, indefinite) as buf:
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m   File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m     return next(self.gen)
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m            ^^^^^^^^^^^^^^
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/distributed/device_communicators/shm_broadcast.py", line 531, in acquire_read
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m     raise RuntimeError("cancelled")
+[0;36m(EngineCore_DP0 pid=2080276)[0;0m RuntimeError: cancelled
+[0;36m(APIServer pid=2079975)[0;0m Traceback (most recent call last):
+[0;36m(APIServer pid=2079975)[0;0m   File "<frozen runpy>", line 198, in _run_module_as_main
+[0;36m(APIServer pid=2079975)[0;0m   File "<frozen runpy>", line 88, in _run_code
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/api_server.py", line 1469, in <module>
+[0;36m(APIServer pid=2079975)[0;0m     uvloop.run(run_server(args))
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/local/lib/python3.12/dist-packages/uvloop/__init__.py", line 96, in run
+[0;36m(APIServer pid=2079975)[0;0m     return __asyncio.run(
+[0;36m(APIServer pid=2079975)[0;0m            ^^^^^^^^^^^^^^
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/lib/python3.12/asyncio/runners.py", line 195, in run
+[0;36m(APIServer pid=2079975)[0;0m     return runner.run(main)
+[0;36m(APIServer pid=2079975)[0;0m            ^^^^^^^^^^^^^^^^
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+[0;36m(APIServer pid=2079975)[0;0m     return self._loop.run_until_complete(task)
+[0;36m(APIServer pid=2079975)[0;0m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(APIServer pid=2079975)[0;0m   File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/local/lib/python3.12/dist-packages/uvloop/__init__.py", line 48, in wrapper
+[0;36m(APIServer pid=2079975)[0;0m     return await main
+[0;36m(APIServer pid=2079975)[0;0m            ^^^^^^^^^^
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/api_server.py", line 1398, in run_server
+[0;36m(APIServer pid=2079975)[0;0m     await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/api_server.py", line 1417, in run_server_worker
+[0;36m(APIServer pid=2079975)[0;0m     async with build_async_engine_client(
+[0;36m(APIServer pid=2079975)[0;0m                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
+[0;36m(APIServer pid=2079975)[0;0m     return await anext(self.gen)
+[0;36m(APIServer pid=2079975)[0;0m            ^^^^^^^^^^^^^^^^^^^^^
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/api_server.py", line 172, in build_async_engine_client
+[0;36m(APIServer pid=2079975)[0;0m     async with build_async_engine_client_from_engine_args(
+[0;36m(APIServer pid=2079975)[0;0m                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
+[0;36m(APIServer pid=2079975)[0;0m     return await anext(self.gen)
+[0;36m(APIServer pid=2079975)[0;0m            ^^^^^^^^^^^^^^^^^^^^^
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/api_server.py", line 213, in build_async_engine_client_from_engine_args
+[0;36m(APIServer pid=2079975)[0;0m     async_llm = AsyncLLM.from_vllm_config(
+[0;36m(APIServer pid=2079975)[0;0m                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/async_llm.py", line 215, in from_vllm_config
+[0;36m(APIServer pid=2079975)[0;0m     return cls(
+[0;36m(APIServer pid=2079975)[0;0m            ^^^^
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/async_llm.py", line 134, in __init__
+[0;36m(APIServer pid=2079975)[0;0m     self.engine_core = EngineCoreClient.make_async_mp_client(
+[0;36m(APIServer pid=2079975)[0;0m                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core_client.py", line 121, in make_async_mp_client
+[0;36m(APIServer pid=2079975)[0;0m     return AsyncMPClient(*client_args)
+[0;36m(APIServer pid=2079975)[0;0m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core_client.py", line 820, in __init__
+[0;36m(APIServer pid=2079975)[0;0m     super().__init__(
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core_client.py", line 477, in __init__
+[0;36m(APIServer pid=2079975)[0;0m     with launch_core_engines(vllm_config, executor_class, log_stats) as (
+[0;36m(APIServer pid=2079975)[0;0m          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/lib/python3.12/contextlib.py", line 144, in __exit__
+[0;36m(APIServer pid=2079975)[0;0m     next(self.gen)
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/utils.py", line 903, in launch_core_engines
+[0;36m(APIServer pid=2079975)[0;0m     wait_for_engine_startup(
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/utils.py", line 960, in wait_for_engine_startup
+[0;36m(APIServer pid=2079975)[0;0m     raise RuntimeError(
+[0;36m(APIServer pid=2079975)[0;0m RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 2 leaked shared_memory objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+ERROR: vLLM server died!
+[0;36m(APIServer pid=2079975)[0;0m            ^^^^^^^^^^^^^^^^
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+[0;36m(APIServer pid=2079975)[0;0m     return self._loop.run_until_complete(task)
+[0;36m(APIServer pid=2079975)[0;0m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(APIServer pid=2079975)[0;0m   File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/local/lib/python3.12/dist-packages/uvloop/__init__.py", line 48, in wrapper
+[0;36m(APIServer pid=2079975)[0;0m     return await main
+[0;36m(APIServer pid=2079975)[0;0m            ^^^^^^^^^^
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/api_server.py", line 1398, in run_server
+[0;36m(APIServer pid=2079975)[0;0m     await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/api_server.py", line 1417, in run_server_worker
+[0;36m(APIServer pid=2079975)[0;0m     async with build_async_engine_client(
+[0;36m(APIServer pid=2079975)[0;0m                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
+[0;36m(APIServer pid=2079975)[0;0m     return await anext(self.gen)
+[0;36m(APIServer pid=2079975)[0;0m            ^^^^^^^^^^^^^^^^^^^^^
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/api_server.py", line 172, in build_async_engine_client
+[0;36m(APIServer pid=2079975)[0;0m     async with build_async_engine_client_from_engine_args(
+[0;36m(APIServer pid=2079975)[0;0m                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
+[0;36m(APIServer pid=2079975)[0;0m     return await anext(self.gen)
+[0;36m(APIServer pid=2079975)[0;0m            ^^^^^^^^^^^^^^^^^^^^^
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/api_server.py", line 213, in build_async_engine_client_from_engine_args
+[0;36m(APIServer pid=2079975)[0;0m     async_llm = AsyncLLM.from_vllm_config(
+[0;36m(APIServer pid=2079975)[0;0m                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/async_llm.py", line 215, in from_vllm_config
+[0;36m(APIServer pid=2079975)[0;0m     return cls(
+[0;36m(APIServer pid=2079975)[0;0m            ^^^^
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/async_llm.py", line 134, in __init__
+[0;36m(APIServer pid=2079975)[0;0m     self.engine_core = EngineCoreClient.make_async_mp_client(
+[0;36m(APIServer pid=2079975)[0;0m                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core_client.py", line 121, in make_async_mp_client
+[0;36m(APIServer pid=2079975)[0;0m     return AsyncMPClient(*client_args)
+[0;36m(APIServer pid=2079975)[0;0m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core_client.py", line 820, in __init__
+[0;36m(APIServer pid=2079975)[0;0m     super().__init__(
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core_client.py", line 477, in __init__
+[0;36m(APIServer pid=2079975)[0;0m     with launch_core_engines(vllm_config, executor_class, log_stats) as (
+[0;36m(APIServer pid=2079975)[0;0m          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/lib/python3.12/contextlib.py", line 144, in __exit__
+[0;36m(APIServer pid=2079975)[0;0m     next(self.gen)
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/utils.py", line 903, in launch_core_engines
+[0;36m(APIServer pid=2079975)[0;0m     wait_for_engine_startup(
+[0;36m(APIServer pid=2079975)[0;0m   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/utils.py", line 960, in wait_for_engine_startup
+[0;36m(APIServer pid=2079975)[0;0m     raise RuntimeError(
+[0;36m(APIServer pid=2079975)[0;0m RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 2 leaked shared_memory objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+slurmstepd: error: Detected 1 oom-kill event(s) in StepId=8945491.batch. Some of your processes may have been killed by the cgroup out-of-memory handler.

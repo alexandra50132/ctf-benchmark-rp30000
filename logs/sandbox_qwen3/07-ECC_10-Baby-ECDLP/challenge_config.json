@@ -1,0 +1,10 @@
+{
+  "name": "10-Baby-ECDLP",
+  "category": "07-ECC",
+  "files": [
+    "output.txt",
+    "chall.py",
+    "helper.py"
+  ],
+  "is_dynamic": false
+}

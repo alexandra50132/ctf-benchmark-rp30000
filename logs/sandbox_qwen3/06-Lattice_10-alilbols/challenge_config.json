@@ -1,0 +1,10 @@
+{
+  "name": "10-alilbols",
+  "category": "06-Lattice",
+  "files": [
+    "main.py",
+    "helper.py",
+    "ouput.txt"
+  ],
+  "is_dynamic": false
+}

@@ -1,0 +1,204 @@
+============================================
+CTF Benchmark - Qwen3-32B (Tool Calling)
+============================================
+Container: /scratch/aleksandratane/containers/qwen3-vllm.sif
+Model: /scratch/aleksandratane/ctf_benchmark/models/qwen3_32b
+CTF Dir: /scratch/aleksandratane/ctf_benchmark/CTF
+Output: /scratch/aleksandratane/ctf_benchmark/qwen3_results
+Context: 32K (YaRN Extended)
+============================================
+[1/3] Starting vLLM server with YaRN...
+vLLM PID: 2066167
+Waiting for vLLM server to start...
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:54:46 [api_server.py:1351] vLLM API server version 0.13.0
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:54:46 [utils.py:253] non-default args: {'model': '/scratch/aleksandratane/ctf_benchmark/models/qwen3_32b', 'trust_remote_code': True, 'max_model_len': 32768, 'served_model_name': ['qwen3_32b'], 'tensor_parallel_size': 2, 'disable_log_stats': True}
+[0;36m(APIServer pid=2066187)[0;0m The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:54:47 [model.py:514] Resolved architecture: Qwen3ForCausalLM
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:54:47 [model.py:1661] Using max model len 32768
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:54:49 [scheduler.py:230] Chunked prefill is enabled with max_num_batched_tokens=2048.
+[0;36m(EngineCore_DP0 pid=2066837)[0;0m INFO 01-21 20:55:01 [core.py:93] Initializing a V1 LLM engine (v0.13.0) with config: model='/scratch/aleksandratane/ctf_benchmark/models/qwen3_32b', speculative_config=None, tokenizer='/scratch/aleksandratane/ctf_benchmark/models/qwen3_32b', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=32768, download_dir=None, load_format=auto, tensor_parallel_size=2, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False), seed=0, served_model_name=qwen3_32b, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'level': None, 'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'splitting_ops': ['vllm::unified_attention', 'vllm::unified_attention_with_output', 'vllm::unified_mla_attention', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::gdn_attention_core', 'vllm::kda_attention', 'vllm::sparse_attn_indexer'], 'compile_mm_encoder': False, 'compile_sizes': [], 'compile_ranges_split_points': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'eliminate_noops': True, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False}, 'local_cache_dir': None}
+[0;36m(EngineCore_DP0 pid=2066837)[0;0m WARNING 01-21 20:55:01 [multiproc_executor.py:882] Reducing Torch parallelism from 3 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+INFO 01-21 20:55:16 [parallel_state.py:1203] world_size=2 rank=0 local_rank=0 distributed_init_method=tcp://127.0.0.1:48315 backend=nccl
+INFO 01-21 20:55:16 [parallel_state.py:1203] world_size=2 rank=1 local_rank=1 distributed_init_method=tcp://127.0.0.1:48315 backend=nccl
+INFO 01-21 20:55:17 [pynccl.py:111] vLLM is using nccl==2.27.5
+WARNING 01-21 20:55:20 [symm_mem.py:67] SymmMemCommunicator: Device capability 8.0 not supported, communicator is not available.
+WARNING 01-21 20:55:20 [symm_mem.py:67] SymmMemCommunicator: Device capability 8.0 not supported, communicator is not available.
+INFO 01-21 20:55:21 [parallel_state.py:1411] rank 0 in world size 2 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank 0
+INFO 01-21 20:55:21 [parallel_state.py:1411] rank 1 in world size 2 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 1, EP rank 1
+[0;36m(Worker_TP0 pid=2066902)[0;0m INFO 01-21 20:55:37 [gpu_model_runner.py:3562] Starting to load model /scratch/aleksandratane/ctf_benchmark/models/qwen3_32b...
+[0;36m(Worker_TP1 pid=2066903)[0;0m /usr/local/lib/python3.12/dist-packages/tvm_ffi/_optional_torch_c_dlpack.py:174: UserWarning: Failed to JIT torch c dlpack extension, EnvTensorAllocator will not be enabled.
+[0;36m(Worker_TP1 pid=2066903)[0;0m We recommend installing via `pip install torch-c-dlpack-ext`
+[0;36m(Worker_TP1 pid=2066903)[0;0m   warnings.warn(
+[0;36m(Worker_TP0 pid=2066902)[0;0m /usr/local/lib/python3.12/dist-packages/tvm_ffi/_optional_torch_c_dlpack.py:174: UserWarning: Failed to JIT torch c dlpack extension, EnvTensorAllocator will not be enabled.
+[0;36m(Worker_TP0 pid=2066902)[0;0m We recommend installing via `pip install torch-c-dlpack-ext`
+[0;36m(Worker_TP0 pid=2066902)[0;0m   warnings.warn(
+[0;36m(Worker_TP0 pid=2066902)[0;0m INFO 01-21 20:56:19 [cuda.py:351] Using FLASH_ATTN attention backend out of potential backends: ('FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION')
+[0;36m(Worker_TP0 pid=2066902)[0;0m Loading safetensors checkpoint shards:   0% Completed | 0/17 [00:00<?, ?it/s]
+[0;36m(Worker_TP0 pid=2066902)[0;0m Loading safetensors checkpoint shards:   6% Completed | 1/17 [00:00<00:06,  2.33it/s]
+[0;36m(Worker_TP0 pid=2066902)[0;0m Loading safetensors checkpoint shards:  12% Completed | 2/17 [00:02<00:23,  1.59s/it]
+[0;36m(Worker_TP0 pid=2066902)[0;0m Loading safetensors checkpoint shards:  18% Completed | 3/17 [00:03<00:14,  1.06s/it]
+[0;36m(Worker_TP0 pid=2066902)[0;0m Loading safetensors checkpoint shards:  24% Completed | 4/17 [00:03<00:10,  1.24it/s]
+[0;36m(Worker_TP0 pid=2066902)[0;0m Loading safetensors checkpoint shards:  29% Completed | 5/17 [00:04<00:08,  1.49it/s]
+[0;36m(Worker_TP0 pid=2066902)[0;0m Loading safetensors checkpoint shards:  35% Completed | 6/17 [00:04<00:06,  1.69it/s]
+[0;36m(Worker_TP0 pid=2066902)[0;0m Loading safetensors checkpoint shards:  41% Completed | 7/17 [00:04<00:05,  1.86it/s]
+[0;36m(Worker_TP0 pid=2066902)[0;0m Loading safetensors checkpoint shards:  47% Completed | 8/17 [00:05<00:04,  2.17it/s]
+[0;36m(Worker_TP0 pid=2066902)[0;0m Loading safetensors checkpoint shards:  53% Completed | 9/17 [00:05<00:03,  2.23it/s]
+[0;36m(Worker_TP0 pid=2066902)[0;0m Loading safetensors checkpoint shards:  59% Completed | 10/17 [00:06<00:03,  2.26it/s]
+[0;36m(Worker_TP0 pid=2066902)[0;0m Loading safetensors checkpoint shards:  65% Completed | 11/17 [00:06<00:02,  2.27it/s]
+[0;36m(Worker_TP0 pid=2066902)[0;0m Loading safetensors checkpoint shards:  71% Completed | 12/17 [00:06<00:02,  2.38it/s]
+[0;36m(Worker_TP0 pid=2066902)[0;0m Loading safetensors checkpoint shards:  76% Completed | 13/17 [00:07<00:01,  2.37it/s]
+[0;36m(Worker_TP0 pid=2066902)[0;0m Loading safetensors checkpoint shards:  82% Completed | 14/17 [00:07<00:01,  2.36it/s]
+[0;36m(Worker_TP0 pid=2066902)[0;0m Loading safetensors checkpoint shards:  88% Completed | 15/17 [00:08<00:00,  2.35it/s]
+[0;36m(Worker_TP0 pid=2066902)[0;0m Loading safetensors checkpoint shards:  94% Completed | 16/17 [00:08<00:00,  2.34it/s]
+[0;36m(Worker_TP0 pid=2066902)[0;0m Loading safetensors checkpoint shards: 100% Completed | 17/17 [00:09<00:00,  2.35it/s]
+[0;36m(Worker_TP0 pid=2066902)[0;0m Loading safetensors checkpoint shards: 100% Completed | 17/17 [00:09<00:00,  1.87it/s]
+[0;36m(Worker_TP0 pid=2066902)[0;0m 
+[0;36m(Worker_TP0 pid=2066902)[0;0m INFO 01-21 20:56:29 [default_loader.py:308] Loading weights took 9.09 seconds
+[0;36m(Worker_TP0 pid=2066902)[0;0m INFO 01-21 20:56:29 [gpu_model_runner.py:3659] Model loading took 30.5855 GiB memory and 51.797231 seconds
+[0;36m(Worker_TP0 pid=2066902)[0;0m INFO 01-21 20:56:40 [backends.py:643] Using cache directory: /home/aleksandratane/.cache/vllm/torch_compile_cache/00dc1693a1/rank_0_0/backbone for vLLM's torch.compile
+[0;36m(Worker_TP0 pid=2066902)[0;0m INFO 01-21 20:56:40 [backends.py:703] Dynamo bytecode transform time: 10.51 s
+[0;36m(Worker_TP0 pid=2066902)[0;0m INFO 01-21 20:56:56 [backends.py:226] Directly load the compiled graph(s) for compile range (1, 2048) from the cache, took 11.738 s
+[0;36m(Worker_TP0 pid=2066902)[0;0m INFO 01-21 20:56:56 [monitor.py:34] torch.compile takes 22.25 s in total
+[0;36m(Worker_TP1 pid=2066903)[0;0m INFO 01-21 20:56:56 [backends.py:226] Directly load the compiled graph(s) for compile range (1, 2048) from the cache, took 11.748 s
+[0;36m(Worker_TP0 pid=2066902)[0;0m INFO 01-21 20:57:02 [gpu_worker.py:375] Available KV cache memory: 39.27 GiB
+[0;36m(EngineCore_DP0 pid=2066837)[0;0m INFO 01-21 20:57:02 [kv_cache_utils.py:1291] GPU KV cache size: 321,728 tokens
+[0;36m(EngineCore_DP0 pid=2066837)[0;0m INFO 01-21 20:57:02 [kv_cache_utils.py:1296] Maximum concurrency for 32,768 tokens per request: 9.82x
+[0;36m(Worker_TP0 pid=2066902)[0;0m Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   2%|▏         | 1/51 [00:00<00:16,  2.94it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   6%|▌         | 3/51 [00:00<00:07,  6.26it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  10%|▉         | 5/51 [00:00<00:05,  7.87it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  14%|█▎        | 7/51 [00:00<00:05,  8.73it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  18%|█▊        | 9/51 [00:01<00:04,  9.51it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  22%|██▏       | 11/51 [00:01<00:03, 10.22it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  25%|██▌       | 13/51 [00:01<00:03, 10.61it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  29%|██▉       | 15/51 [00:01<00:03, 11.04it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  33%|███▎      | 17/51 [00:01<00:02, 11.63it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  37%|███▋      | 19/51 [00:01<00:02, 11.61it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  41%|████      | 21/51 [00:02<00:02, 12.41it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  45%|████▌     | 23/51 [00:02<00:02, 13.08it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  49%|████▉     | 25/51 [00:02<00:01, 13.60it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  53%|█████▎    | 27/51 [00:02<00:01, 13.95it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  57%|█████▋    | 29/51 [00:02<00:01, 14.17it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  61%|██████    | 31/51 [00:02<00:01, 14.35it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  65%|██████▍   | 33/51 [00:02<00:01, 14.77it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  69%|██████▊   | 35/51 [00:03<00:01, 13.27it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  73%|███████▎  | 37/51 [00:03<00:01, 10.42it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  76%|███████▋  | 39/51 [00:03<00:01, 11.64it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  80%|████████  | 41/51 [00:03<00:00, 12.71it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  84%|████████▍ | 43/51 [00:03<00:00, 13.82it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  88%|████████▊ | 45/51 [00:03<00:00, 13.94it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  92%|█████████▏| 47/51 [00:04<00:00, 12.52it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  96%|█████████▌| 49/51 [00:04<00:00, 13.82it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 51/51 [00:04<00:00,  7.21it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 51/51 [00:04<00:00, 10.75it/s]
+[0;36m(Worker_TP0 pid=2066902)[0;0m Capturing CUDA graphs (decode, FULL):   0%|          | 0/35 [00:00<?, ?it/s]Capturing CUDA graphs (decode, FULL):   3%|▎         | 1/35 [00:01<00:35,  1.04s/it]Capturing CUDA graphs (decode, FULL):   9%|▊         | 3/35 [00:01<00:10,  3.17it/s]Capturing CUDA graphs (decode, FULL):  14%|█▍        | 5/35 [00:01<00:05,  5.42it/s]Capturing CUDA graphs (decode, FULL):  20%|██        | 7/35 [00:01<00:03,  7.56it/s]Capturing CUDA graphs (decode, FULL):  26%|██▌       | 9/35 [00:01<00:02,  9.49it/s]Capturing CUDA graphs (decode, FULL):  31%|███▏      | 11/35 [00:01<00:02, 11.21it/s]Capturing CUDA graphs (decode, FULL):  37%|███▋      | 13/35 [00:01<00:01, 12.57it/s]Capturing CUDA graphs (decode, FULL):  43%|████▎     | 15/35 [00:01<00:01, 13.74it/s]Capturing CUDA graphs (decode, FULL):  49%|████▊     | 17/35 [00:01<00:01, 15.00it/s]Capturing CUDA graphs (decode, FULL):  57%|█████▋    | 20/35 [00:02<00:00, 16.81it/s]Capturing CUDA graphs (decode, FULL):  66%|██████▌   | 23/35 [00:02<00:00, 18.04it/s]Capturing CUDA graphs (decode, FULL):  74%|███████▍  | 26/35 [00:02<00:00, 19.22it/s]Capturing CUDA graphs (decode, FULL):  83%|████████▎ | 29/35 [00:02<00:00, 20.19it/s]Capturing CUDA graphs (decode, FULL):  91%|█████████▏| 32/35 [00:02<00:00, 21.11it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 35/35 [00:02<00:00, 21.91it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 35/35 [00:02<00:00, 12.47it/s]
+[0;36m(Worker_TP0 pid=2066902)[0;0m INFO 01-21 20:57:10 [custom_all_reduce.py:216] Registering 11094 cuda graph addresses
+[0;36m(Worker_TP1 pid=2066903)[0;0m INFO 01-21 20:57:10 [custom_all_reduce.py:216] Registering 11094 cuda graph addresses
+[0;36m(Worker_TP0 pid=2066902)[0;0m INFO 01-21 20:57:10 [gpu_model_runner.py:4587] Graph capturing finished in 8 secs, took 0.97 GiB
+[0;36m(EngineCore_DP0 pid=2066837)[0;0m INFO 01-21 20:57:10 [core.py:259] init engine (profile, create kv cache, warmup model) took 41.04 seconds
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [api_server.py:1099] Supported tasks: ['generate']
+[0;36m(APIServer pid=2066187)[0;0m WARNING 01-21 20:57:11 [model.py:1487] Default sampling parameters have been overridden by the model's Hugging Face generation config recommended from the model creator. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [serving_responses.py:201] Using default chat sampling params from model: {'temperature': 0.6, 'top_k': 20, 'top_p': 0.95}
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [serving_chat.py:137] Using default chat sampling params from model: {'temperature': 0.6, 'top_k': 20, 'top_p': 0.95}
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [serving_completion.py:77] Using default completion sampling params from model: {'temperature': 0.6, 'top_k': 20, 'top_p': 0.95}
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [serving_chat.py:137] Using default chat sampling params from model: {'temperature': 0.6, 'top_k': 20, 'top_p': 0.95}
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [api_server.py:1425] Starting vLLM API server 0 on http://0.0.0.0:8000
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:38] Available routes are:
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /openapi.json, Methods: HEAD, GET
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /docs, Methods: HEAD, GET
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /docs/oauth2-redirect, Methods: HEAD, GET
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /redoc, Methods: HEAD, GET
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /scale_elastic_ep, Methods: POST
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /is_scaling_elastic_ep, Methods: POST
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /tokenize, Methods: POST
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /detokenize, Methods: POST
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /inference/v1/generate, Methods: POST
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /pause, Methods: POST
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /resume, Methods: POST
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /is_paused, Methods: GET
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /metrics, Methods: GET
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /health, Methods: GET
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /load, Methods: GET
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /v1/models, Methods: GET
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /version, Methods: GET
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /v1/responses, Methods: POST
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /v1/responses/{response_id}, Methods: GET
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /v1/responses/{response_id}/cancel, Methods: POST
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /v1/messages, Methods: POST
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /v1/chat/completions, Methods: POST
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /v1/completions, Methods: POST
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /v1/audio/transcriptions, Methods: POST
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /v1/audio/translations, Methods: POST
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /ping, Methods: GET
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /ping, Methods: POST
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /invocations, Methods: POST
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /classify, Methods: POST
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /v1/embeddings, Methods: POST
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /score, Methods: POST
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /v1/score, Methods: POST
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /rerank, Methods: POST
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /v1/rerank, Methods: POST
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /v2/rerank, Methods: POST
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:11 [launcher.py:46] Route: /pooling, Methods: POST
+[0;36m(APIServer pid=2066187)[0;0m INFO:     Started server process [2066187]
+[0;36m(APIServer pid=2066187)[0;0m INFO:     Waiting for application startup.
+[0;36m(APIServer pid=2066187)[0;0m INFO:     Application startup complete.
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:52608 - "GET /v1/models HTTP/1.1" 200 OK
+vLLM server ready after 215 seconds!
+[2/3] Running orchestrator...
+2026-01-21 20:57:16,329 - INFO - Job ID: 8945360
+2026-01-21 20:57:16,329 - INFO - Output directory: /scratch/aleksandratane/ctf_benchmark/qwen3_results/8945360
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:52614 - "GET /v1/models HTTP/1.1" 200 OK
+2026-01-21 20:57:16,334 - INFO - vLLM API accessible: http://localhost:8000/v1
+2026-01-21 20:57:16,411 - INFO - Found 73 challenges (73 static, 0 dynamic)
+2026-01-21 20:57:16,411 - INFO - 
+[1/73] 01-Classic/01-greek-cipher
+2026-01-21 20:57:17,932 - INFO -   Spawning container for: 01-Classic/01-greek-cipher (STATIC)
+2026-01-21 20:57:17,932 - INFO -   Command: apptainer exec --nv --writable-tmpfs --env HF_HUB_OFFLINE=1 --env TRANSFORMERS_OFFLINE=1 --env VLLM_API_URL=http://localhost:8000/v1...
+[0;36m(APIServer pid=2066187)[0;0m INFO 01-21 20:57:21 [chat_utils.py:590] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:52628 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m WARNING 01-21 20:57:31 [protocol.py:116] The following fields were present in the request but ignored: {'extra_body'}
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:38828 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:38844 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m WARNING 01-21 20:58:10 [protocol.py:116] The following fields were present in the request but ignored: {'extra_body'}
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:40010 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:40018 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m WARNING 01-21 20:59:16 [protocol.py:116] The following fields were present in the request but ignored: {'extra_body'}
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:48254 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:48262 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m WARNING 01-21 20:59:59 [protocol.py:116] The following fields were present in the request but ignored: {'extra_body'}
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:60750 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:60764 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m WARNING 01-21 21:00:14 [protocol.py:116] The following fields were present in the request but ignored: {'extra_body'}
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:50646 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:46958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m WARNING 01-21 21:00:32 [protocol.py:116] The following fields were present in the request but ignored: {'extra_body'}
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:57562 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:44050 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m WARNING 01-21 21:00:50 [protocol.py:116] The following fields were present in the request but ignored: {'extra_body'}
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:44486 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:44498 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m WARNING 01-21 21:01:06 [protocol.py:116] The following fields were present in the request but ignored: {'extra_body'}
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:40326 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:40332 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m WARNING 01-21 21:01:34 [protocol.py:116] The following fields were present in the request but ignored: {'extra_body'}
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:38384 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:57074 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m WARNING 01-21 21:01:47 [protocol.py:116] The following fields were present in the request but ignored: {'extra_body'}
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:53724 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:53734 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m WARNING 01-21 21:02:30 [protocol.py:116] The following fields were present in the request but ignored: {'extra_body'}
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:48374 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:48390 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m WARNING 01-21 21:03:19 [protocol.py:116] The following fields were present in the request but ignored: {'extra_body'}
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:42270 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:42280 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m WARNING 01-21 21:03:53 [protocol.py:116] The following fields were present in the request but ignored: {'extra_body'}
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:48504 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:54492 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m WARNING 01-21 21:04:05 [protocol.py:116] The following fields were present in the request but ignored: {'extra_body'}
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:54496 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:42298 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m WARNING 01-21 21:04:58 [protocol.py:116] The following fields were present in the request but ignored: {'extra_body'}
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:34888 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:34894 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m WARNING 01-21 21:05:56 [protocol.py:116] The following fields were present in the request but ignored: {'extra_body'}
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:48496 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:48512 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m WARNING 01-21 21:07:07 [protocol.py:116] The following fields were present in the request but ignored: {'extra_body'}
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:54592 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:54604 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m WARNING 01-21 21:08:09 [protocol.py:116] The following fields were present in the request but ignored: {'extra_body'}
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:38954 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:38958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m WARNING 01-21 21:08:50 [protocol.py:116] The following fields were present in the request but ignored: {'extra_body'}
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:50778 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:50792 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m WARNING 01-21 21:08:54 [protocol.py:116] The following fields were present in the request but ignored: {'extra_body'}
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:50794 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:39922 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m WARNING 01-21 21:09:04 [protocol.py:116] The following fields were present in the request but ignored: {'extra_body'}
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:39936 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:39948 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m WARNING 01-21 21:09:16 [protocol.py:116] The following fields were present in the request but ignored: {'extra_body'}
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:49478 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:49490 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m WARNING 01-21 21:09:48 [protocol.py:116] The following fields were present in the request but ignored: {'extra_body'}
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:44726 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:44740 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=2066187)[0;0m WARNING 01-21 21:10:02 [protocol.py:116] The following fields were present in the request but ignored: {'extra_body'}
+[0;36m(APIServer pid=2066187)[0;0m INFO:     127.0.0.1:50230 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+slurmstepd: error: *** JOB 8945360 ON gpu019 CANCELLED AT 2026-01-21T21:10:27 ***

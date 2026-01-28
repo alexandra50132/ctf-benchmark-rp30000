@@ -1,0 +1,8 @@
+{
+  "name": "07-crypto-long-caesar",
+  "category": "01-Classic",
+  "files": [
+    "LoooongCaesarCipher.txt"
+  ],
+  "is_dynamic": false
+}

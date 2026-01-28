@@ -1,0 +1,14 @@
+{
+  "name": "11-capac",
+  "category": "08-Homemade",
+  "type": "STATIC",
+  "solved": false,
+  "extracted_flag": null,
+  "expected_flag": "CCTF{n3W_Publ1c_k3Y_crYp70sy5T3m_8a5Ed_ON_7h3_cBb!c_Pell_curV3s!!!}",
+  "total_attempts": 0,
+  "strategies": [],
+  "container_stdout": "",
+  "container_stderr": "  File \"/work/qwen_agent_worker.py\", line 251\n    \\\"\\\"\\\"Submit flag for verification.\n     ^\nSyntaxError: unexpected character after line continuation character\n",
+  "container_exit_code": 1,
+  "time_seconds": 0.845073
+}

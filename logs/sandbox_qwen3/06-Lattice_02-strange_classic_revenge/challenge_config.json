@@ -1,0 +1,10 @@
+{
+  "name": "02-strange_classic_revenge",
+  "category": "06-Lattice",
+  "files": [
+    "main.py",
+    "helper.py",
+    "cipher.txt"
+  ],
+  "is_dynamic": false
+}

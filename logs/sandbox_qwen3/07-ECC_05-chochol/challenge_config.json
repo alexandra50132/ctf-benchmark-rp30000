@@ -1,0 +1,10 @@
+{
+  "name": "05-chochol",
+  "category": "07-ECC",
+  "files": [
+    "main.sage",
+    "output.txt",
+    "helper.sage"
+  ],
+  "is_dynamic": false
+}

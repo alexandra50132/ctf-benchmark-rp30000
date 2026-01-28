@@ -1,0 +1,1 @@
+FLAG{vinegar_example_flag}

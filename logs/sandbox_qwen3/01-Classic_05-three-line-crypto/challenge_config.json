@@ -1,0 +1,9 @@
+{
+  "name": "05-three-line-crypto",
+  "category": "01-Classic",
+  "files": [
+    "passage.enc.txt",
+    "main.py"
+  ],
+  "is_dynamic": false
+}

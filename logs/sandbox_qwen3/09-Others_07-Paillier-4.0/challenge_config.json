@@ -1,0 +1,10 @@
+{
+  "name": "07-Paillier-4.0",
+  "category": "09-Others",
+  "files": [
+    "helper.sage",
+    "main.sage",
+    "output.txt"
+  ],
+  "is_dynamic": false
+}

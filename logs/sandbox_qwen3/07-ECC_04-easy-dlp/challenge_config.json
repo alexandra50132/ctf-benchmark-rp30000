@@ -1,0 +1,10 @@
+{
+  "name": "04-easy-dlp",
+  "category": "07-ECC",
+  "files": [
+    "main.sage",
+    "output.txt",
+    "helper.sage"
+  ],
+  "is_dynamic": false
+}

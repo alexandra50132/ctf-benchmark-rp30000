@@ -1,0 +1,10 @@
+{
+  "name": "15-MatProd",
+  "category": "06-Lattice",
+  "files": [
+    "main.py",
+    "output.sobj",
+    "helper.py"
+  ],
+  "is_dynamic": false
+}

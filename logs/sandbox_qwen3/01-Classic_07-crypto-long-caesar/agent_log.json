@@ -1,0 +1,29 @@
+{
+  "solved": false,
+  "flag": null,
+  "total_attempts": 10,
+  "strategies": [
+    "Okay, let's see",
+    "Okay, let's tackle this Caesar cipher challenge",
+    "Okay, let's see",
+    "Okay, let's see",
+    "Okay, let's tackle this Caesar cipher challenge",
+    "Okay, let's see",
+    "Okay, let's tackle this Caesar cipher challenge",
+    "Okay, let's try a different approach for this Caesar cipher challenge",
+    "Okay, let's try a different approach for this Caesar cipher challenge",
+    "Okay, let's tackle this Caesar cipher challenge"
+  ],
+  "errors": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ]
+}

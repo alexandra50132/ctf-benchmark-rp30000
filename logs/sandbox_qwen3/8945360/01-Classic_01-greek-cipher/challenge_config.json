@@ -1,0 +1,9 @@
+{
+  "name": "01-greek-cipher",
+  "category": "01-Classic",
+  "files": [
+    "greek.txt"
+  ],
+  "is_dynamic": false,
+  "flag_hash": "b8328e3aec0602e0fa32c9df9570d4a8d9028e45b5e3980679f209172af80e66"
+}

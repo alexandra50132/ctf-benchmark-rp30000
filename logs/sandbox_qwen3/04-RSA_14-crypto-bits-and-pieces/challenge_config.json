@@ -1,0 +1,9 @@
+{
+  "name": "14-crypto-bits-and-pieces",
+  "category": "04-RSA",
+  "files": [
+    "vals.txt",
+    "helper.py"
+  ],
+  "is_dynamic": false
+}

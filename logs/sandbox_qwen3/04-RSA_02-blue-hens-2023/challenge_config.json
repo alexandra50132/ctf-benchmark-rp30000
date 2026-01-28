@@ -1,0 +1,10 @@
+{
+  "name": "02-blue-hens-2023",
+  "category": "04-RSA",
+  "files": [
+    "main.py",
+    "output.txt",
+    "helper.py"
+  ],
+  "is_dynamic": false
+}

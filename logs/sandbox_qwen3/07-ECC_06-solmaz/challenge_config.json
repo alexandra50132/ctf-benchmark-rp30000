@@ -1,0 +1,10 @@
+{
+  "name": "06-solmaz",
+  "category": "07-ECC",
+  "files": [
+    "helper.sage",
+    "main.sage",
+    "output.txt"
+  ],
+  "is_dynamic": false
+}

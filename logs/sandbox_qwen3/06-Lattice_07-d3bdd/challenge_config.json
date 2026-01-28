@@ -1,0 +1,11 @@
+{
+  "name": "07-d3bdd",
+  "category": "06-Lattice",
+  "files": [
+    "util.py",
+    "output.txt",
+    "main.py",
+    "helper.py"
+  ],
+  "is_dynamic": false
+}

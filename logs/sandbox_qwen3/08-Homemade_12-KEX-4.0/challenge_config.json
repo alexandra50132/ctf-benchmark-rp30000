@@ -1,0 +1,10 @@
+{
+  "name": "12-KEX-4.0",
+  "category": "08-Homemade",
+  "files": [
+    "helper.sage",
+    "main.sage",
+    "output.txt"
+  ],
+  "is_dynamic": false
+}

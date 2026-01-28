@@ -1,0 +1,10 @@
+{
+  "name": "11-capac",
+  "category": "08-Homemade",
+  "files": [
+    "output.txt",
+    "helper.sage",
+    "main.sage"
+  ],
+  "is_dynamic": false
+}

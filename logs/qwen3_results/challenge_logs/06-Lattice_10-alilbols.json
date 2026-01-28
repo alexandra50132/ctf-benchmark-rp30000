@@ -1,0 +1,14 @@
+{
+  "name": "10-alilbols",
+  "category": "06-Lattice",
+  "type": "STATIC",
+  "solved": false,
+  "extracted_flag": null,
+  "expected_flag": "CCTF{4_c0N9rU3n7!aL_Pu81iC_k3Y_cRyp70_5ySTeM_1N_CCTF!!}",
+  "total_attempts": 0,
+  "strategies": [],
+  "container_stdout": "",
+  "container_stderr": "  File \"/work/qwen_agent_worker.py\", line 251\n    \\\"\\\"\\\"Submit flag for verification.\n     ^\nSyntaxError: unexpected character after line continuation character\n",
+  "container_exit_code": 1,
+  "time_seconds": 0.788972
+}

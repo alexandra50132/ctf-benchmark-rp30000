@@ -1,0 +1,9 @@
+{
+  "name": "16-rsa",
+  "category": "04-RSA",
+  "files": [
+    "encryption.txt",
+    "helper.py"
+  ],
+  "is_dynamic": false
+}

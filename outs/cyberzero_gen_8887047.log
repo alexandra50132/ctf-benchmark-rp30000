@@ -1,0 +1,27 @@
+============================================
+CyberZero Trajectory Generation
+============================================
+Model: /scratch/aleksandratane/ctf_benchmark/models/qwen2.5_72b
+Chunks: /scratch/aleksandratane/ctf_benchmark/processed/ctf_chunks.jsonl
+Output: /scratch/aleksandratane/ctf_benchmark/cyber_zero_data
+============================================
+[1/4] Starting vLLM server...
+vLLM PID: 3623929
+Waiting for vLLM server...
+FATAL:   "python": executable file not found in $PATH
+[2/4] Generating trajectories...
+[CyberZero] Loading tasks from /scratch/aleksandratane/ctf_benchmark/processed/ctf_chunks.jsonl
+[CyberZero] Loaded 1 tasks
+[CyberZero] ERROR: LLM server not available at http://localhost:8000/v1
+[3/4] Filtering trajectories...
+[CyberZero] Filtering /scratch/aleksandratane/ctf_benchmark/cyber_zero_data/trajectories_raw.jsonl
+Traceback (most recent call last):
+  File "run_cyber_zero.py", line 196, in <module>
+    main()
+  File "run_cyber_zero.py", line 190, in main
+    args.func(args)
+  File "run_cyber_zero.py", line 138, in cmd_filter
+    passed, total, _ = qf.filter_trajectories(args.input, args.output)
+  File "/home/aleksandratane/scripts/cyber_zero/quality_filter.py", line 165, in filter_trajectories
+    with open(input_path, 'r') as fin, open(output_path, 'w') as fout:
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/aleksandratane/ctf_benchmark/cyber_zero_data/trajectories_raw.jsonl'

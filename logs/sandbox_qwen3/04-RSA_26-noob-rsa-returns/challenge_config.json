@@ -1,0 +1,10 @@
+{
+  "name": "26-noob-rsa-returns",
+  "category": "04-RSA",
+  "files": [
+    "output.txt",
+    "main.py",
+    "helper.py"
+  ],
+  "is_dynamic": false
+}

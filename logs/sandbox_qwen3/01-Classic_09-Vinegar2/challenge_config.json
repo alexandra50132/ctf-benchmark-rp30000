@@ -1,0 +1,10 @@
+{
+  "name": "09-Vinegar2",
+  "category": "01-Classic",
+  "files": [
+    "main.py",
+    "helper.py",
+    "enc.txt"
+  ],
+  "is_dynamic": false
+}

@@ -1,0 +1,10 @@
+{
+  "name": "04-Latifa",
+  "category": "09-Others",
+  "files": [
+    "main.sage",
+    "output.txt",
+    "helper.sage"
+  ],
+  "is_dynamic": false
+}

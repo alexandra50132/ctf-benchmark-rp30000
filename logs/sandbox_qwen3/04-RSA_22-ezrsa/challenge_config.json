@@ -1,0 +1,11 @@
+{
+  "name": "22-ezrsa",
+  "category": "04-RSA",
+  "files": [
+    "output.txt",
+    "main.py",
+    "helper.py",
+    "enc.txt"
+  ],
+  "is_dynamic": false
+}

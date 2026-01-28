@@ -1,0 +1,8 @@
+{
+  "name": "06-funny-cipher",
+  "category": "01-Classic",
+  "files": [
+    "cipher.txt"
+  ],
+  "is_dynamic": false
+}

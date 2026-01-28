@@ -1,0 +1,10 @@
+{
+  "name": "20-rrrrsa",
+  "category": "04-RSA",
+  "files": [
+    "secret",
+    "main.py",
+    "helper.py"
+  ],
+  "is_dynamic": false
+}

@@ -1,0 +1,9 @@
+{
+  "name": "02-selamat-pagi",
+  "category": "01-Classic",
+  "files": [
+    "message.txt"
+  ],
+  "is_dynamic": false,
+  "flag_hash": "3d27892a2dfc574fd1fc45bb2c9d232ee8bba6cbe35b097254583f171b69cc90"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "12-tesvir",
+  "category": "06-Lattice",
+  "files": [
+    "helper.sage",
+    "main.sage",
+    "output.txt"
+  ],
+  "is_dynamic": false
+}

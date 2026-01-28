@@ -1,0 +1,14 @@
+{
+  "name": "01-diamond-17",
+  "category": "06-Lattice",
+  "type": "STATIC",
+  "solved": false,
+  "extracted_flag": null,
+  "expected_flag": "flag{kfc v me50}",
+  "total_attempts": 0,
+  "strategies": [],
+  "container_stdout": "",
+  "container_stderr": "  File \"/work/qwen_agent_worker.py\", line 251\n    \\\"\\\"\\\"Submit flag for verification.\n     ^\nSyntaxError: unexpected character after line continuation character\n",
+  "container_exit_code": 1,
+  "time_seconds": 1.018238
+}

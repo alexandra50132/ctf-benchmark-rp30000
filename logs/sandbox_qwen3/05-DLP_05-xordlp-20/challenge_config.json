@@ -1,0 +1,10 @@
+{
+  "name": "05-xordlp-20",
+  "category": "05-DLP",
+  "files": [
+    "output.txt",
+    "main.py",
+    "helper.py"
+  ],
+  "is_dynamic": false
+}

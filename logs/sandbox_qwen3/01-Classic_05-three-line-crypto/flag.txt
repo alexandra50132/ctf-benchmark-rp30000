@@ -1,0 +1,1 @@
+FLAG{stream_ciphers_are_easy_to_break}

@@ -1,0 +1,9 @@
+{
+  "name": "03-valentines-day",
+  "category": "01-Classic",
+  "files": [
+    "intro.txt",
+    "encrypted.txt"
+  ],
+  "is_dynamic": false
+}

@@ -1,0 +1,8 @@
+{
+  "name": "01-greek-cipher",
+  "category": "01-Classic",
+  "files": [
+    "greek.txt"
+  ],
+  "is_dynamic": false
+}

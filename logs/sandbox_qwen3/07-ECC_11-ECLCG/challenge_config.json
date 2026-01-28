@@ -1,0 +1,10 @@
+{
+  "name": "11-ECLCG",
+  "category": "07-ECC",
+  "files": [
+    "output.txt",
+    "main.py",
+    "helper.py"
+  ],
+  "is_dynamic": false
+}

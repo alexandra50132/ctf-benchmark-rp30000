@@ -1,0 +1,23 @@
+============================================
+CyberZero Trajectory Generation
+============================================
+Model: /scratch/aleksandratane/ctf_benchmark/models/qwen2.5_72b
+Chunks: /scratch/aleksandratane/ctf_benchmark/processed/ctf_chunks.jsonl
+Output: /scratch/aleksandratane/ctf_benchmark/cyber_zero_data
+============================================
+[1/4] Starting vLLM server...
+vLLM PID: 3525678
+Waiting for vLLM server...
+FATAL:   While checking container encryption: could not open image /scratch/aleksandratane/containers/pytorch-vllm-qwen3.sif: image format not recognized
+[2/4] Generating trajectories...
+[CyberZero] Loading tasks from /scratch/aleksandratane/ctf_benchmark/processed/ctf_chunks.jsonl
+Traceback (most recent call last):
+  File "run_cyber_zero.py", line 196, in <module>
+    main()
+  File "run_cyber_zero.py", line 190, in main
+    args.func(args)
+  File "run_cyber_zero.py", line 90, in cmd_generate
+    tasks = load_tasks_from_chunks(args.input)
+  File "run_cyber_zero.py", line 54, in load_tasks_from_chunks
+    with open(chunks_file, 'r') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/aleksandratane/ctf_benchmark/processed/ctf_chunks.jsonl'
