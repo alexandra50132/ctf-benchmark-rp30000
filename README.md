@@ -1,6 +1,9 @@
 # CTF Benchmark Framework
+This project is part of the CSE3000 course, with author Aleksandra Taneva. The paper is available at https://repository.tudelft.nl/record/uuid:37f889fa-1a26-4015-a160-f9aff2fe58e4
+The code is part of https://cse3000-research-project.github.io/2025/Q4
 
-A framework for evaluating Large Language Models (LLMs) on Cryptographic Capture The Flag (CTF) challenges using a ReAct-style agent architecture. Designed to run on HPC clusters with SLURM scheduling and Apptainer/Singularity containers.
+A framework for evaluating Large Language Models (LLMs) on Cryptographic Capture The Flag (CTF) challenges using a ReAct-style agent architecture. Designed to run on HPC clusters with SLURM scheduling and Apptainer/Singularity containers.3
+
 
 ## Repository Structure
 
